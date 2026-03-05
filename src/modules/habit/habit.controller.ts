@@ -36,4 +36,7 @@ export const habitController = new Elysia({ prefix: "/habits" })
   // Endpoint Delete
   .delete("/:id", ({ params: { id }, user }) => {
     return HabitService.delete(id, user!.id);
-  });
+  })
+  .get("/:id/analytics", async ({ params: { id }, user }) => {
+  return HabitService.getAnalytics(id, user!.id);
+});
